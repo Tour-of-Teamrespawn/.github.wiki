@@ -18,7 +18,7 @@ ONE TIME SETUP (per Windows user) - These steps assume you are starting from scr
 
 Install git for Windows (<https://git-scm.com/download/win>). During the installer, make sure to change the git editor from VIM to "Visual Studio Code" to make further editing easier.You can then just next/next all the way through the rest of the installer wizard.
 
-Install VS code (<https://code.visualstudio.com/download>), or other editor of your choice:
+(OPTIONAL, recommended) Install VS code (<https://code.visualstudio.com/download>), or other editor of your choice:
 
 It will make it easier if you set this as your preferred program for all available extensions & file types. You can then install some useful extensions by clicking the 5th icon from the top (Extensions) on the far left hand bar/pane and searching for them.
 
@@ -31,8 +31,7 @@ The ones that are most useful for ARMA stuff (for me) are:
 
 ### Configure PowerShell, GIT and BUILD SCRIPT
 
-Once git and VSCode are installed, hit Windows, search for and open "PowerShell" as ADMINISTRATOR (assuming your current user is an admin on your local machine)
-replace relevant bits below with your username, password etc and copy & paste then run (enter):
+Once git and VSCode are installed, hit Windows, search for and open "PowerShell" as ADMINISTRATOR (assuming your current user is an admin on your local machine) replace relevant bits below with your username, password etc and copy & paste then run (enter):
 
 ```powershell
 git config --global user.name "my_username"
