@@ -45,7 +45,7 @@ git config --global user.name "my_username"
 git config --global user.email "my_email_123@gmail.com"
 ```
 
-And finally, you can create a PowerShell profile, which will set some variables for the build helper script to use so you don't have to type it out every time. NOTE: You may have to run this once in the normal blue PowerShell window, and again in the VS Code integrated terminal (drag up from bottom, on the border of the blue/black) if you use that:
+(OPTIONAL) And finally, you can create a PowerShell profile, which will set some variables for the build helper script to use so you don't have to type it out every time but is not required at all for this process to work. NOTE: You may have to run this once in the normal blue PowerShell window, and again in the VS Code integrated terminal (drag up from bottom, on the border of the blue/black) if you use that:
 
 ```powershell
 # create the folder for the profile script if it doesn't exist
