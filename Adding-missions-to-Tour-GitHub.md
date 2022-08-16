@@ -45,7 +45,7 @@ $ENV:TOUR_SERVER_PORT = 8821
 # if you have single quotes (') in your password, you can swap it below for doubles (")
 $env:TOUR_FTP_PASSWORD = 'MY_PASSWORD_FOR_CPDELUXE'
 $env:TOUR_FTP_USERNAME = 'MY_USERNAME_FOR_CPDELUXE'
-@"
+"@
 ```
 
 ## Per mission config
