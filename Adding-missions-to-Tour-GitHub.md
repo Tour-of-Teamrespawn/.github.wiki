@@ -31,13 +31,27 @@ The ones that are most useful for ARMA stuff (for me) are:
 
 ### Configure PowerShell, GIT and BUILD SCRIPT
 
-Once git and VSCode are installed, hit Windows, search for and open "PowerShell" as ADMINISTRATOR (assuming your current user is an admin on your local machine) replace relevant bits below with your username, password etc and copy & paste then run (enter):
+Once git and VSCode are installed, hit Windows, search for and open "PowerShell" as ADMINISTRATOR (assuming your current user is an admin on your local machine) then copy & paste then run (enter):
 
 ```powershell
+Set-ExecutionPolicy Unrestricted -Force -Confirm:$false
+```
+
+We found some issues when using administrator level permissions for this next bit, so you can open up a NEW PowerShell window, either a normal one or inside VS Code (but not as admin this time). Then you can run the below, changing your username & email to attach to commits:
+
+```powershell
+# Configure your Git username/password to attach to commit messages
 git config --global user.name "my_username"
 git config --global user.email "my_email_123@gmail.com"
-Set-ExecutionPolicy Unrestricted -Force -Confirm:$false
+```
+
+And finally, you can create a PowerShell profile, which will set some variables for the build helper script to use so you don't have to type it out every time. NOTE: You may have to run this once in the normal blue PowerShell window, and again in the VS Code integrated terminal (drag up from bottom, on the border of the blue/black) if you use that:
+
+```powershell
+# create the folder for the profile script if it doesn't exist
 mkdir $profile.substring(0,($profile).LastIndexOf('\'))
+
+# Create a new profile file, replacing below with actual values of course
 New-Item $profile -Value @"
 # e.g. '12.23.34.45'
 $ENV:TOUR_SERVER_IP ='ENTER_TOUR_IP'
