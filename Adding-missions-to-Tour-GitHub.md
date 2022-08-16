@@ -96,13 +96,16 @@ Steps:
 
 You can then either:
 
-- Copy commands from github page saying: "…or push an existing repository from the command line"
+- Copy commands from GitHub page saying: "…or push an existing repository from the command line"
 
 _OR_
 
-- Run the below in your PS window from earlier to push your existing mission files to GitHub:
+- Run the below in your PS window from the "Initialise Git for your mission" step to push your existing mission files to GitHub.
+
 
 ```powershell
+# IMPORTANT: If you've closed the PS window from earlier, use the commands on your repository page on GitHub from the "…or push an existing repository from the command line" section
+# As the $MissionFolderName variable won't exist if you've closed & re-opened since defining it
 git remote add origin https://github.com/Tour-of-Teamrespawn/$MissionFolderName.git
 git branch -M main
 git push -u origin main
