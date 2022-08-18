@@ -5,7 +5,7 @@ Request access to the Organization from a server admin for if you have not done 
 - [Adding a mission to the Tour organisation](#adding-a-mission-to-the-tour-organisation)
   - [Environment config](#environment-config)
     - [Prerequisites](#prerequisites)
-    - [Configure PowerShell, GIT and BUILD SCRIPT](#configure-powershell-git-and-build-script)
+    - [Configure Git user & email](#configure-git-user--email)
   - [Per mission config](#per-mission-config)
     - [Initialise Git for your mission](#initialise-git-for-your-mission)
     - [Add to GitHub organization](#add-to-github-organization)
@@ -18,48 +18,21 @@ ONE TIME SETUP (per Windows user) - These steps assume you are starting from scr
 
 Install git for Windows (<https://git-scm.com/download/win>). During the installer, make sure to change the git editor from VIM to "Visual Studio Code" to make further editing easier.You can then just next/next all the way through the rest of the installer wizard.
 
-(OPTIONAL, recommended) Install VS code (<https://code.visualstudio.com/download>), or other editor of your choice:
+(__OPTIONAL__, _but highly recommended_) Install VS code (<https://code.visualstudio.com/download>), or other editor of your choice with native Git integration. VS Code will make life easier if you set it as your preferred program for all available extensions & file types. You can then install some useful extensions by clicking the 5th icon from the top (Extensions) on the far left hand bar/pane and searching for them. The ones that are most useful for ARMA stuff (for me) are:
 
-It will make it easier if you set this as your preferred program for all available extensions & file types. You can then install some useful extensions by clicking the 5th icon from the top (Extensions) on the far left hand bar/pane and searching for them.
-
-The ones that are most useful for ARMA stuff (for me) are:
-
-- PowerShell (for script)
 - SQF formatter
 - SQF Language
 - Arma 3 CfgFunctions
+- PowerShell (for build script)
 
-### Configure PowerShell, GIT and BUILD SCRIPT
+### Configure Git user & email
 
-Once git and VSCode are installed, hit Windows, search for and open "PowerShell" as ADMINISTRATOR (assuming your current user is an admin on your local machine) then copy & paste then run (enter):
-
-```powershell
-Set-ExecutionPolicy Unrestricted -Force -Confirm:$false
-```
-
-We found some issues when using administrator level permissions for this next bit, so you can open up a NEW PowerShell window, either a normal one or inside VS Code (but not as admin this time). Then you can run the below, changing your username & email to attach to commits:
+Once git (and optional VSCode) are installed, hit Windows, search for and open "PowerShell", either a normal one or inside VS Code (but not as admin). Then you can run the below, changing your username & email that you want to attach to commits:
 
 ```powershell
 # Configure your Git username/password to attach to commit messages
 git config --global user.name "my_username"
 git config --global user.email "my_email_123@gmail.com"
-```
-
-(**OPTIONAL**) And finally, you can create a PowerShell profile, which will set some variables for the build helper script to use so you don't have to type it out every time _but is not required at all for this process to work_. NOTE: You may have to run this once in the normal blue PowerShell window, and again in the VS Code integrated terminal (drag up from bottom, on the border of the blue/black) if you use that:
-
-```powershell
-# create the folder for the profile script if it doesn't exist
-mkdir $profile.substring(0,($profile).LastIndexOf('\'))
-
-# Create a new profile file, replacing below with actual values of course
-New-Item $profile -Value @"
-# e.g. '12.23.34.45'
-$ENV:TOUR_SERVER_IP ='ENTER_TOUR_IP'
-$ENV:TOUR_SERVER_PORT = 8821
-# if you have single quotes (') in your password, you can swap it below for doubles (")
-$env:TOUR_FTP_PASSWORD = 'MY_PASSWORD_FOR_CPDELUXE'
-$env:TOUR_FTP_USERNAME = 'MY_USERNAME_FOR_CPDELUXE'
-"@
 ```
 
 ## Per mission config
@@ -75,13 +48,11 @@ Open PowerShell (can use VS Code integrated powershell terminal or default blue 
 - Ensure the $MissionFolderName does not have a version in! Be sure to leave the world name as it is (otherwise the ARMA editor will break)
 
 ```powershell
-$MissionFolderRoot = 'C:\Users\my_windows_username\Documents\Arma 3 - Other Profiles\my_arma_username\missions'
-$MissionFolderName = "30_tour_power_surge.Enoch"
-cd "$MissionFolderRoot\$MissionFolderName"
+# Substitue the below path to make YOUR user names & mission name
+cd "C:\Users\my_windows_username\Documents\Arma 3 - Other Profiles\my_arma_username\missions\30_tour_power_surge.Enoch"
 git init
 git add .
 git commit -m "Initial commit"
-# KEEP POWERSHELL WINDOW OPEN
 ```
 
 ### Add to GitHub organization
@@ -94,21 +65,6 @@ Steps:
 - Ensure it is PUBLIC access (open source <3)
 - Finish & create
 
-You can then either:
+You can then go to your new (empty) GitHub repository and copy the commands from GitHub page saying: "…or push an existing repository from the command line"
 
-- Copy commands from GitHub page saying: "…or push an existing repository from the command line"
-
-_OR_
-
-- Run the below in your PS window from the "Initialise Git for your mission" step to push your existing mission files to GitHub.
-
-
-```powershell
-# IMPORTANT: If you've closed the PS window from earlier, use the commands on your repository page on GitHub from the "…or push an existing repository from the command line" section
-# As the $MissionFolderName variable won't exist if you've closed & re-opened since defining it
-git remote add origin https://github.com/Tour-of-Teamrespawn/$MissionFolderName.git
-git branch -M main
-git push -u origin main
-```
-
-If you refresh GitHub in your browser you should now see your code!
+Once you have entered the commands without issue, if you refresh GitHub in your browser you and the rest of the Tour should now see your code!
