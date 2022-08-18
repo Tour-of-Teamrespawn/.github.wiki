@@ -41,6 +41,8 @@ Below are the steps to initialise a mission folder with Git and add it to the To
 
 ### Initialise Git for your mission
 
+Firstly, make you you do NOT binarize your `mission.sqm` so that Git can properly track the changes to it, line by line.
+
 Open PowerShell (can use VS Code integrated powershell terminal or default blue one) and run the below, making sure to:
 
 - Ensure the $MissionFolderRoot actually points to the right folder and there is no trailing "\"
