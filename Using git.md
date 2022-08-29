@@ -5,8 +5,16 @@ This page is to briefly cover why we should use Git for Tour missions and what n
 - [Using Git for ARMA content creation](#using-git-for-arma-content-creation)
   - [Why use Git?](#why-use-git)
   - [How to use Git](#how-to-use-git)
-    - [With VS Code (Recommended)](#with-vs-code-recommended)
-    - [At the command line / terminal](#at-the-command-line--terminal)
+    - [Example 1 - Making a change to your mission](#example-1---making-a-change-to-your-mission)
+      - [Example 1 - With VS Code](#example-1---with-vs-code)
+      - [Example 1 - At the command line / terminal](#example-1---at-the-command-line--terminal)
+    - [Example 2 - Cloning someone else's repository](#example-2---cloning-someone-elses-repository)
+      - [Example 2 - With VS Code](#example-2---with-vs-code)
+      - [Example 2 - At the command line / terminal](#example-2---at-the-command-line--terminal)
+    - [Example 3 - Making a pull request](#example-3---making-a-pull-request)
+      - [Example 3 - With VS Code](#example-3---with-vs-code)
+      - [Example 3 - At the command line / terminal](#example-3---at-the-command-line--terminal)
+      - [Example 3 - Repository owner steps](#example-3---repository-owner-steps)
   - [References](#references)
 
 ## Why use Git?
@@ -21,9 +29,13 @@ Git can be a bit intimidating at first, especially if ARMA stuff is your first e
 
 ## How to use Git
 
-This assumes you have already initialised your repository as in the [Per-Mission Config](Adding-missions-to-Tour-GitHub.md#per-mission-config) instructions.
+These are some example Git workflows, if you think something is missing then please let me know!
 
-### With VS Code (Recommended)
+### Example 1 - Making a change to your mission
+
+This is the standard "workflow" that you will use once you have initialised your mission as a Git repository & added to the Tour GitHub organisation (as per as the [Per-Mission Config](Adding-missions-to-Tour-GitHub.md#per-mission-config) instructions). It may look like these steps are a lot, but I have been _extra_ verbose with the writing and so only takes me about 10 seconds using VS Code (knowing where the buttons I need to click are located).
+
+#### Example 1 - With VS Code
 
 So you've got your mission set up with Git on the Tour, and what now? Well, let's go through the process by editing a file and pushing the changes up to GitHub.
 
@@ -45,13 +57,13 @@ So you've got your mission set up with Git on the Tour, and what now? Well, let'
 10. The button should have now changed to say "Sync", click it again to push the changes to GitHub.
     1. If the buttom does not change to "Sync", there is a small circle icon in the bottom left on the blue bar which should have Up/Down arrows with the commits to push/pull. Click that to force a sync.
 
-### At the command line / terminal
+#### Example 1 - At the command line / terminal
 
 This is the same as above but at the command line instead, also assumes you have already initialised your repository as in the [Per-Mission Config](Adding-missions-to-Tour-GitHub.md#per-mission-config) instructions.
 
 1. Open a file in your mission folder and make a change (can just be a comment to test). Save the file.
 2. Open your terminal of choice, CMD, PowerShell or Bash, it is all largely the same for these steps.
-3. Change directory to your mission folder.
+3. Change directory to your mission folder. (Change the `my_windows_username` below to your actual Windows username and `my_arma_username` to your ARMA profile name)
    1. `cd "C:\Users\my_windows_username\Documents\Arma 3 - Other Profiles\my_arma_username\missions\30_tour_power_surge.Enoch"`
 4. Ensure you have the latest commits to the repository.
    1. `git fetch` to get all other branches.
@@ -65,6 +77,102 @@ This is the same as above but at the command line instead, also assumes you have
    1. `git push`
 
 Author note: I don't actually do it like this very often, even though I am using Git daily at work since the Git integration with VS Code is plenty good enough for me
+
+### Example 2 - Cloning someone else's repository
+
+This example is get (download) a repository where we do not already have the files on our machine, so we need to pull the code down from GitHub.
+
+We need to get the git link to allow us to clone the repository down to our machine, to do this we can:
+
+1. Go to the GitHub page for that repository (e.g. [shared-functions](https://github.com/Tour-of-Teamrespawn/shared-functions))
+2. Near the top right of the middle pane, there should be a bright green `Code` button. Click that.
+3. Select the `HTTPS` tab and copy/save the link for later user. (You can click the button to the right of the link to copy it.)
+   1. It should be the same as the repository URL above, but ending in `.git`
+
+#### Example 2 - With VS Code
+
+1. Open VS Code (or a new window if you already have it open).
+2. View -> Command Palette (or Ctrl + Shift + P).
+3. Type "Git" & select `Git: Clone`.
+4. Paste the git link you got earlier into the box at the top.
+5. Once pasted, there should now be the option to `Clone from URL`. Click that.
+6. A file explorer window should now appear, choose the __PARENT__ folder for your repository folder.
+   1. Mission repositories should live in their default ARMA location, so that they can be loaded in the editor e.g. `C:\Users\  WINDOWS USERNAME  \Documents\Arma 3 - Other Profiles\  ARMA USERNAME  \missions\`.
+   2. For non-editor repositories, it doesn't really matter so I personally create a folder at `C:\git` that has all my repositories in.
+   3. If I choose `C:\git`, then it would clone the repository files under `C:\git\REPOSITORY_NAME` (so for the example above it would be `C:\git\shared-functions`).
+7. If successful, a pop-up (toast) notification in the bottom right should give you the option to open the folder directly.
+   1. If you missed the pop up, you can instead go to File -> Open Folder and then navigate to the cloned location.
+8. Done, you can now commit changes to main (assuming you have been granted write permissions at the repository by the owner).
+
+NOTE: If you are comfortable, I would recommend that you get the GitHub extension for VS Code, so you can choose the `Clone from GitHub` option to browse through your available personal and organisation repositories instead of getting the link manually and pasting that URL for step 5.
+
+#### Example 2 - At the command line / terminal
+
+1. Open PowerShell or CMD etc
+2. Create the desired __PARENT__ directory for your repository.
+   1. `mkdir c:\git`
+3. Navigate to parent directory.
+   1. `cd c:\git`
+      1. NOTE: Mission repositories should live in their default ARMA location, so that they can be loaded in the editor e.g. `C:\Users\  WINDOWS USERNAME  \Documents\Arma 3 - Other Profiles\  ARMA USERNAME  \missions\`.
+      2. NOTE: For non-editor repositories, it doesn't really matter so I personally create a folder at `C:\git` that has all my repositories in.
+      3. NOTE: If I choose `C:\git`, then it will clone the repository files under `C:\git\REPOSITORY_NAME` (so for the example above it would be `C:\git\shared-functions`).
+4. Clone the repository files. This will create a sub-folder with the repository name and all the repository files in that folder.
+   1. `git clone URL` where URL is the git URL from the GitHub page.
+   2. e.g. `git clone https://github.com/Tour-of-Teamrespawn/shared-functions.git`
+5. Done, you can now commit changes to main (assuming you have been granted write permissions at the repository by the owner).
+
+### Example 3 - Making a pull request
+
+If you want to contribute to another repo but as you aren't the owner* you want to give them the option to review your changes easily, you can do what is called a pull request.
+This is basically making a copy (branch) of the repo, making your changes to this copy and then requesting your copy be merged with main/master. This is very helpful for the repo owner as they can then easily see the exact changes to each line on GitHub (or in VS Code).
+
+*YOU MAY STILL NEED WRITE ACCESS TO THE REPOSITORY. ASK THE REPO OWNER.
+
+#### Example 3 - With VS Code
+
+1. First, ensure the repository is cloned as per [Example 2](#example-2---with-vs-code).
+2. View -> Command Palette (or Ctrl + Shift + P).
+3. Search for "Git Branch" & select `Git: Create Branch`.
+4. In the box, choose a short but descriptive branch name (no spaces) and hit enter.
+   1. e.g. `updating-respawn-control`
+   2. Once complete, you should see your chosen branch name in the bottom left corner on the blue bar.
+5. Make your changes to the repository, then push using steps 6-10 in [Example 1](#example-1---with-vs-code).
+6. Open your web browser (e.g. Chrome), and naviate to the repository page.
+7. On the `Pull requests` page, click the big green `New pull request` button.
+8. Change the right hand `compare` drop down to say `compare: your-branch-name`.
+9. You should now see a list of the commits, changed files contributors, once you are sure this is the right branch click `Create pull request`.
+10. Enter a descriptive title and comment if it is a larger change, then click the big green `Create pull request` button.
+11. If you have any merge conflicts, you need to fix these first.
+    1. This is a big topic on its own, so feel free to ask for help from myself or Google if you get any conflicts.
+12. You can now let the repository owner know that there is a PR waiting on Discord or Steam etc and send them a link.
+
+#### Example 3 - At the command line / terminal
+
+NOTE: Not all these steps can be performed at the terminal (without installing additional CLI tools)
+
+1. First, ensure the repository is cloned as per [Example 2](#example-2---at-the-command-line--terminal).
+2. Navigate to the repository folder.
+   1. `cd c:\path\to\repo`
+3. Create a new branch with relevant name and then swap to it.
+   1. `git checkout -b "new-branch-name"`
+4. Make your changes as per [Example 2](#example-2---at-the-command-line--terminal).
+5. Open your web browser (e.g. Chrome), and naviate to the repository page.
+6. On the `Pull requests` page, click the big green `New pull request` button.
+7. Change the right hand `compare` drop down to say `compare: new-branch-name`.
+8. You should now see a list of the commits, changed files contributors, once you are sure this is the right branch click `Create pull request`.
+9.  Enter a descriptive title and comment if it is a larger change, then click the big green `Create pull request` button.
+10. If you have any merge conflicts, you need to fix these first.
+    1. This is a big topic on its own, so feel free to ask for help from myself or Google if you get any conflicts.
+11. You can now let the repository owner know that there is a PR waiting on Discord or Steam etc and send them a link.
+
+#### Example 3 - Repository owner steps
+
+1. Go to the pull request on the GitHub page for your repository.
+2. Review the `Files changed` tab and ensure it looks OK.
+   1. Green = Lines added
+   2. Red = Lines removed
+3. If all is OK, then click the big green `Merge pull request` button on the Convervsation tab.
+4. Done, the changes have been merged to main!
 
 ## References
 
