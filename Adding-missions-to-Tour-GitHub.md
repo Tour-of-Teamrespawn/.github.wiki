@@ -69,4 +69,12 @@ Steps:
 
 You can then go to your new (empty) GitHub repository and copy the commands from GitHub page saying: "…or push an existing repository from the command line"
 
+Example commands for repository name of `test`
+
+```
+git remote add origin https://github.com/Tour-of-Teamrespawn/test.git
+git branch -M main
+git push -u origin main
+```
+
 Once you have entered the commands without issue, if you refresh GitHub in your browser you and the rest of the Tour should now see your code!
